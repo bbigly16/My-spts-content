@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Peter Thonburi</title>
+    
+    <style>
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            /* ใช้พื้นหลังเป็นรูปโรงเรียนตามโค้ดเดิมของคุณ */
+            background-image: url('https://www.spts.ac.th/home/wp-content/uploads/2025/09/gov_01.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            width: 95%;
+            max-width: 1400px;
+            flex-wrap: wrap;
+        }
+
+        .logo-top-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: auto;
+            z-index: 10;
+        }
+
+        /* --- ปรับแต่งจาก Card เป็นวงกลม --- */
+        .circle {
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            border-radius: 50%; /* ทำให้เป็นวงกลม */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 8px solid #2e3bb3;
+            transition: all 0.4s ease; /* เพิ่มความนุ่มนวลเวลาแสดงผล */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            aspect-ratio: 1 / 1; /* รักษาอัตราส่วนให้เป็นวงกลมเสมอ */
+        }
+
+        /* วงกลมใหญ่ (ตรงกลาง) */
+        .circle.big {
+            width: 500px;
+            padding: 40px;
+        }
+
+        /* วงกลมเล็ก (ซ้าย-ขวา) */
+        .circle.small {
+            width: 280px;
+            padding: 20px;
+        }
+
+        /* --- เอฟเฟกต์เมื่อชี้ (Hover) มีวงสีเขียวเรืองแสง --- */
+        .circle:hover {
+            transform: scale(1.05);
+            border-color: #81daf0; /* เปลี่ยนขอบเป็นสีเขียว */
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.8); /* เพิ่มแสงเรืองสีเขียวรอบวงกลม */
+        }
+
+        .circle img {
+            max-width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .circle.small img {
+            max-width: 80px;
+        }
+
+        .btn-next {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px; /* ปรับปุ่มให้มนขึ้นเข้ากับวงกลม */
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 14px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-next:hover {
+            background-color: #218838;
+            transform: scale(1.1);
+        }
+
+        /* ปรับแต่งข้อความข้างใน */
+        .school-badge {
+            color: white; 
+            background: #5363ec; 
+            display: inline-block; 
+            padding: 5px 15px; 
+            border-radius: 10px;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 900px) {
+            .circle.big, .circle.small {
+                width: 90vw;
+                height: 90vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://www.spts.ac.th/portal/wp-content/uploads/2024/04/logo_spt.png" alt="Logo" class="logo-top-left">
+
+    <div class="main-container">
+
+        <div class="circle small"> 
+            <img src="data:image/png;base64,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" alt="Facebook Logo">
+            <a href="https://www.facebook.com/saintpeterthonburi/" class="btn-next">Facebook โรงเรียน</a>
+        </div>
+
+        <div class="circle big">
+            <img src="https://www.spts.ac.th/portal/wp-content/uploads/2024/05/seo-copy.jpg" alt="Main Logo">
+            <h1 style="color: #2f86ff; margin: 0;">ยินดีต้อนรับ</h1>
+            <div class="school-badge">SAINT PETER THONBURI</div>
+            <p id="message" style="color: #2e28e4; font-weight: bold; margin: 10px 0;">ยินดีต้อนรับสู่ระบบการเรียนรู้ออนไลน์</p>
+            
+            <button class="btn-next" style="background-color: #007bff;" onclick="changeMessage()">คลิกเพื่อดูเพิ่มเติม</button>
+            
+            <h3 style="color: #2f86ff; font-size: 16px; margin-top: 20px;">แนะนำหลักสูตรและกิจกรรม</h3>
+            <a href="file:///C:/Users/user/Downloads/web%20SPTS%20GUILD/BPAGE.html" class="btn-next">เข้าสู่หน้าหลักของเว็บไซต์</a>
+        </div>
+
+        <div class="circle small"> 
+            <img src="https://www.spts.ac.th/home/wp-content/uploads/2025/09/logo_spt.png" alt="Website Logo">
+            <a href="https://www.spts.ac.th/" class="btn-next">เว็บไซต์ทางการ</a>
+        </div>
+
+    </div>
+
+    <script>
+        function changeMessage() {
+            document.getElementById("message").innerHTML = "โรงเรียนเซนต์ปีเตอร์ ธนบุรี เน้นส่งเสริมการจัดการเรียนการสอนผ่านการบูรณาการทางวิทยาศาสตร์ เทคโนโลยีและคณิตศาสตร์ มุ่งเน้นพัฒนาทักษะด้านการคิดคำนวณ ภาษาอังกฤษ-จีน และคุณธรรมจริยธรรม";
+        }
+    </script>
+
+</body>
+</html>
